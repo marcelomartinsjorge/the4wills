@@ -16,12 +16,15 @@
   const TX = {
     en: { titulo: 'The Four Wills', livro: 'Book I', aviso1: 'This game adapts to the choices you make.', aviso2: 'The story is yours to build.', comecar: TOQUE ? 'Tap to begin' : 'Click to begin',
       capitulos: 'Chapters', conquistas: 'Achievements', fones: 'Wear headphones for a better experience.', voltar: '← Menu', cap: 'Chapter', jogar: 'Begin', continuar: 'Continue', deNovo: 'Play again', concluido: 'Finished', andamento: 'In progress',
-      trava: (r) => `Finish Chapter ${r} to open this one.`, conta: (a, b) => `${a} of ${b}`, som: 'Sound', idioma: 'Ler em português', nova: 'Achievement', novas: (n) => `${n} new achievements`, aberto: (r) => `Chapter ${r} is open`, fechado: 'Locked', livroTodo: 'The whole book', oculta: 'Achievement not earned yet' },
+      trava: (r) => `Finish Chapter ${r} to open this one.`, conta: (a, b) => `${a} of ${b}`, som: 'Sound', nova: 'Achievement', novas: (n) => `${n} new achievements`, aberto: (r) => `Chapter ${r} is open`, fechado: 'Locked', livroTodo: 'The whole book', oculta: 'Achievement not earned yet' },
     pt: { titulo: 'As Quatro Vontades', livro: 'Livro I', aviso1: 'Este jogo se adapta às escolhas que você faz.', aviso2: 'É você quem constrói a história.', comecar: TOQUE ? 'Toque para começar' : 'Clique para começar',
       capitulos: 'Capítulos', conquistas: 'Conquistas', fones: 'Use fones para uma experiência melhor.', voltar: '← Menu', cap: 'Capítulo', jogar: 'Começar', continuar: 'Continuar', deNovo: 'Jogar de novo', concluido: 'Concluído', andamento: 'Em andamento',
-      trava: (r) => `Termine o Capítulo ${r} para abrir este.`, conta: (a, b) => `${a} de ${b}`, som: 'Som', idioma: 'Read in English', nova: 'Conquista', novas: (n) => `${n} conquistas novas`, aberto: (r) => `O Capítulo ${r} está aberto`, fechado: 'Fechado', livroTodo: 'O livro inteiro', oculta: 'Conquista ainda não ganha' },
+      trava: (r) => `Termine o Capítulo ${r} para abrir este.`, conta: (a, b) => `${a} de ${b}`, som: 'Som', nova: 'Conquista', novas: (n) => `${n} conquistas novas`, aberto: (r) => `O Capítulo ${r} está aberto`, fechado: 'Fechado', livroTodo: 'O livro inteiro', oculta: 'Conquista ainda não ganha' },
   };
-  let LANG = 'en'; try { LANG = localStorage.getItem('livro_lang') === 'pt' ? 'pt' : 'en'; } catch (e) {}
+  // a abertura começa sempre em inglês; o idioma dos capítulos só vale aqui depois que o leitor passou por esta tela e escolheu
+  const leLang = () => { try { return localStorage.getItem('aqv_idioma_ok') === '1' && localStorage.getItem('livro_lang') === 'pt' ? 'pt' : 'en'; } catch (e) { return 'en'; } };
+  const fixaLang = () => { grava('livro_lang', LANG); grava('aqv_idioma_ok', '1'); };
+  let LANG = leLang();
   const U = (k) => TX[LANG][k];
 
   // ---------------------------------------------------------------- progresso
@@ -59,7 +62,7 @@
 
   // ---------------------------------------------------------------- vídeo em laço
   const video = $('#video');
-  function fundo() { const emPe = innerWidth / innerHeight < .82, q = 'assets/video/abertura' + (emPe ? '-cel' : '') + '.mp4'; $('#fundo').style.backgroundImage = `url(assets/img/abertura${emPe ? '-cel' : ''}.jpg)`;
+  function fundo() { const emPe = innerWidth / innerHeight < .82, q = 'assets/video/abertura' + (emPe ? '-cel' : '') + '.mp4?v=2'; $('#fundo').style.backgroundImage = `url(assets/img/abertura${emPe ? '-cel' : ''}.jpg)`;
     if (CALMO) { video.hidden = true; return; } if (video.getAttribute('src') !== q) { video.src = q; video.play().catch(() => {}); } }
   let tGira = 0; addEventListener('resize', () => { clearTimeout(tGira); tGira = setTimeout(fundo, 300); }); fundo();
 
@@ -78,7 +81,7 @@
     document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en'; document.title = `${U('titulo')} · ${U('livro')}`;
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = U(el.dataset.t); });
     document.querySelectorAll('.voltar').forEach((b) => { b.textContent = U('voltar'); });
-    const l = $('#bLang'); l.textContent = LANG === 'pt' ? 'EN' : 'PT'; l.setAttribute('aria-label', U('idioma')); l.lang = LANG === 'pt' ? 'en' : 'pt-BR'; $('#bSom').setAttribute('aria-label', U('som'));
+    document.querySelectorAll('[data-lang]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)); }); $('#bSom').setAttribute('aria-label', U('som'));
     menu(); if (!$('#pCaps').hidden) capitulos(); if (!$('#pConq').hidden) conquistas();
   }
   function menu() {
@@ -124,7 +127,7 @@
   function fecha() { const p = $('.painel:not([hidden])'); if (!p) return; if (p.id === 'pConq') { const g = ganhas(); Object.values(g).forEach((x) => { x.vista = true; }); guarda(g); } p.hidden = true; document.body.classList.remove('no-painel'); menu(); if (volta) volta.focus({ preventScroll: true }); }
   $('#bCaps').onclick = () => abre('#pCaps', $('#bCaps')); $('#bConq').onclick = () => abre('#pConq', $('#bConq'));
   document.querySelectorAll('.voltar').forEach((b) => { b.onclick = fecha; });
-  $('#bLang').onclick = () => { LANG = LANG === 'pt' ? 'en' : 'pt'; grava('livro_lang', LANG); textos(); };
+  document.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => { LANG = b.dataset.lang; fixaLang(); textos(); }; });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return fecha();
     if (!['ArrowDown', 'ArrowUp'].includes(e.key) || document.body.classList.contains('no-aviso')) return;
@@ -133,8 +136,8 @@
   });
 
   // ---------------------------------------------------------------- entrar num capítulo, avisos
-  function entra(c) { if (!aberto(c.n)) return; if (document.documentElement.hasAttribute('data-teste')) return toast(sinal(c.n), 'Prévia', LANG === 'pt' ? `Aqui abriria o Capítulo ${c.rom}` : `Chapter ${c.rom} would open here`); $('#cortina').classList.add('cai'); vaiPara(0, 1000); setTimeout(() => { location.href = c.url; }, CALMO ? 100 : 1150); }
-  addEventListener('pageshow', (e) => { if (!e.persisted) return; $('#cortina').classList.remove('cai'); video.play().catch(() => {}); toca(); textos(); anuncia(confere()); });
+  function entra(c) { if (!aberto(c.n)) return; if (document.documentElement.hasAttribute('data-teste')) return toast(sinal(c.n), 'Prévia', LANG === 'pt' ? `Aqui abriria o Capítulo ${c.rom}` : `Chapter ${c.rom} would open here`); fixaLang(); $('#cortina').classList.add('cai'); vaiPara(0, 1000); setTimeout(() => { location.href = c.url; }, CALMO ? 100 : 1150); }
+  addEventListener('pageshow', (e) => { if (!e.persisted) return; LANG = leLang(); $('#cortina').classList.remove('cai'); video.play().catch(() => {}); toca(); textos(); anuncia(confere()); });
   function toast(ico, a, b) { const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = `<div class="selo ganha" style="display:contents"><div class="m">${ico}</div></div><div>${a ? `<small>${esc(a)}</small>` : ''}<strong>${esc(b)}</strong></div>`; $('#toasts').appendChild(d); setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 700); }, 5600); }
   function anuncia(novas) { menu(); if (!novas.length) return; if (novas.length > 3) toast(sinal(0), '', U('novas')(novas.length)); else novas.forEach((c, k) => setTimeout(() => toast(sinal(c.cap), U('nova'), c[LANG][0]), k * 900)); }
 
@@ -142,9 +145,9 @@
   // o aviso aparece uma vez por visita; quem volta de um capítulo cai direto no menu
   let jaViu = false; try { jaViu = sessionStorage.getItem('aqv_aviso') === '1'; } catch (e) {}
   const av = $('#aviso');
-  av.onclick = () => { if (av.classList.contains('vai')) return; try { sessionStorage.setItem('aqv_aviso', '1'); } catch (e) {} toca(); video.play().catch(() => {}); av.classList.add('vai'); setTimeout(mostraMenu, 700); setTimeout(() => { av.hidden = true; }, 1900); };
+  av.onclick = () => { if (av.classList.contains('vai')) return; try { sessionStorage.setItem('aqv_aviso', '1'); } catch (e) {} toca(); video.play().catch(() => {}); av.classList.add('vai'); setTimeout(mostraMenu, 700); $('#avLang').classList.add('vai'); setTimeout(() => { av.hidden = true; $('#avLang').hidden = true; }, 1900); };
   poeMudo(); textos();
-  if (jaViu) { av.hidden = true; toca(); mostraMenu(); } else av.focus({ preventScroll: true });
+  if (jaViu) { av.hidden = true; $('#avLang').hidden = true; toca(); mostraMenu(); } else av.focus({ preventScroll: true });
 
   // ---------------------------------------------------------------- barra de teste
   if (TESTE) {

@@ -31,7 +31,7 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; } ol { list-style: none; }
 #aviso span { display: block; opacity: 0; max-width: 24em; text-wrap: balance; }
 #aviso .av1, #aviso .av2 { font-size: clamp(21px, 2.3vw, 31px); line-height: 1.5; animation: surge 1.8s ease forwards .7s; }
 #aviso .av2 { margin-top: .5em; color: var(--brasa-viva); animation-delay: 2.7s; }
-#aviso .avGo { position: absolute; bottom: max(11vh, calc(env(safe-area-inset-bottom) + 40px)); font: 400 16px/1 Jost, sans-serif; color: var(--cinza); animation: surge 1.4s ease forwards 4.6s, respira 3.4s ease-in-out infinite 6s; }
+#aviso .avGo { position: absolute; bottom: max(13vh, calc(env(safe-area-inset-bottom) + 66px)); font: 400 16px/1 Jost, sans-serif; color: var(--cinza); animation: surge 1.4s ease forwards 4.6s, respira 3.4s ease-in-out infinite 6s; }
 #aviso.vai { opacity: 0; pointer-events: none; }
 @keyframes surge { to { opacity: 1; } }
 @keyframes respira { 50% { opacity: .4; } }
@@ -42,6 +42,15 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; } ol { list-style: none; }
 #topo button:hover { color: var(--pedra); }
 #topo svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #bSom .off, .mudo #bSom .on { display: none; } .mudo #bSom .off { display: block; }
+
+.lang { display: flex; }
+.lang button { min-width: 44px; height: 44px; font: 500 15px/1 Jost, sans-serif; color: var(--cinza); transition: color .25s; }
+.lang button:hover { color: var(--pedra); }
+.lang button[aria-pressed="true"] { color: var(--brasa-viva); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+#avLang { position: fixed; z-index: 41; left: 50%; bottom: max(4vh, calc(env(safe-area-inset-bottom) + 8px)); transform: translateX(-50%); gap: 14px; opacity: 0; animation: surge 1.2s ease forwards .7s; transition: opacity 1s; }
+#avLang button { font-size: 17px; padding: 0 10px; }
+#avLang.vai { animation: none; opacity: 0; pointer-events: none; }
+#topo .lang button[aria-pressed="true"] { color: var(--brasa-viva); }
 
 /* ---------- menu */
 #menu { position: fixed; inset: 0 auto 0 0; padding: 0 0 max(96px, 13vh) var(--margem); display: flex; flex-direction: column; justify-content: flex-end; width: min(620px, 92vw); transition: opacity .7s ease, transform .7s ease; }
@@ -61,7 +70,7 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; } ol { list-style: none; }
 /* ---------- painéis */
 .painel { position: fixed; inset: 0; z-index: 10; padding: max(26px, env(safe-area-inset-top)) var(--margem) 0; display: flex; flex-direction: column; animation: surgePainel .6s ease both; }
 @keyframes surgePainel { from { opacity: 0; transform: translateY(10px); } }
-.painel > header { display: flex; align-items: baseline; gap: 24px; padding-bottom: 20px; padding-right: 100px; flex: none; }
+.painel > header { display: flex; align-items: baseline; gap: 24px; padding-bottom: 20px; padding-right: 145px; flex: none; }
 .painel h2 { font: 400 clamp(26px, 2.6vw, 38px)/1.1 Cinzel, serif; }
 .voltar { font: 400 16px/1 Jost, sans-serif; color: var(--cinza); min-height: 44px; transition: color .25s; order: -1; }
 .voltar:hover { color: var(--brasa-viva); }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Four Wills · Book I</title>
+<meta name="description" content="An interactive dark fantasy in eleven chapters. The story is yours to build.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="The Four Wills · Book I">
+<meta property="og:description" content="An interactive dark fantasy in eleven chapters. The story is yours to build.">
+<meta property="og:image" content="https://marcelomartinsjorge.github.io/the4wills/assets/img/abertura.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><g fill='%23e8a04c'><circle cx='16' cy='7' r='3'/><circle cx='25' cy='16' r='3'/><circle cx='16' cy='25' r='3'/><circle cx='7' cy='16' r='3'/></g></svg>">
+<link rel="preload" href="assets/fontes/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body class="no-aviso">
+
+<div id="fundo" aria-hidden="true"><video id="video" muted loop playsinline preload="auto" tabindex="-1"></video></div>
+<div id="veu" aria-hidden="true"></div>
+
+<button id="aviso" type="button">
+  <span class="av1" data-t="aviso1"></span>
+  <span class="av2" data-t="aviso2"></span>
+  <span class="avGo" data-t="comecar"></span>
+</button>
+
+<div id="topo">
+  <button id="bLang" type="button"></button>
+  <button id="bSom" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+</div>
+
+<main id="menu">
+  <h1 data-t="titulo"></h1>
+  <p class="livro" data-t="livro"></p>
+  <nav id="nav">
+    <button type="button" id="bJogar"></button>
+    <button type="button" id="bCaps" data-t="capitulos"></button>
+    <button type="button" id="bConq"></button>
+  </nav>
+  <p class="fones" data-t="fones"></p>
+</main>
+
+<section id="pCaps" class="painel" aria-labelledby="hCaps" hidden>
+  <header><button type="button" class="voltar"></button><h2 id="hCaps" data-t="capitulos"></h2></header>
+  <div class="caps">
+    <ol id="lista"></ol>
+    <div id="lado"></div>
+  </div>
+</section>
+
+<section id="pConq" class="painel" aria-labelledby="hConq" hidden>
+  <header><button type="button" class="voltar"></button><h2 id="hConq" data-t="conquistas"></h2><p id="conta"></p></header>
+  <div id="selos"></div>
+</section>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="cortina" aria-hidden="true"></div>
+<audio id="tema" src="assets/audio/tema.mp3" loop preload="auto"></audio>
+
+<script src="capitulos.js?v=1"></script>
+<script src="conquistas.js?v=1"></script>
+<script src="abertura.js?v=1"></script>
+</body>
+</html>
